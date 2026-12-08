@@ -66,4 +66,4 @@ Lots of them!
 
 See the [Verification](https://github.com/C-Sharp-V/Verification/blob/master/README.md) repository.
 
-This project uses the [MIT License](https://github.com/C-Sharp-V/.github/blob/main/LICENSE).
+This project uses the [MIT License](https://github.com/C-Sharp-V/.github/blob/main/LICENSE.txt).
