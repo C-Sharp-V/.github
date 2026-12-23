@@ -1,0 +1,81 @@
+# Publishes the packages of a C#V repository to its GitHub release, GitHub Packages and nuget.org.
+#
+# The packages are those that AppVeyor built and tested on master for the commit of the workflow run: nothing is built here.
+# What is already published is skipped, so that a failed run can be started again.
+#
+# The repository calls this action from .github/workflows/publish-nuget.yml:
+#
+#   name: Publish
+#
+#   on:
+#     workflow_dispatch:
+#
+#   permissions: {}
+#
+#   concurrency:
+#     group: publish-nuget
+#     cancel-in-progress: false
+#
+#   jobs:
+#     publish:
+#       runs-on: ubuntu-latest
+#       timeout-minutes: 30
+#       permissions:
+#         contents: write   # Create the release and its tag.
+#         packages: write   # Push to GitHub Packages.
+#         statuses: read    # Find the AppVeyor build of the commit.
+#         id-token: write   # Request the OIDC token exchanged for a short-lived nuget.org API key.
+#       steps:
+#         - uses: C-Sharp-V/.github/publish@main
+#
+# nuget.org needs a Trusted Publishing policy for the repository and the workflow file publish-nuget.yml. The policy is owned by
+# the C-Sharp-V organization and was created by dlebansais, a member of it, whose user name is given to NuGet/login.
+name: Publish packages
+description: Publishes the packages that AppVeyor built on master to the GitHub release, GitHub Packages and nuget.org.
+
+inputs:
+  has-debug-package:
+    description: Whether the repository has a -Debug variant of its packages.
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: Download the packages from AppVeyor
+      id: packages
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        PACKAGE_ID: C-Sharp-V.${{ github.event.repository.name }}
+        HAS_DEBUG_PACKAGE: ${{ inputs.has-debug-package }}
+      run: bash "$GITHUB_ACTION_PATH/download.sh"
+
+    - name: Publish to the GitHub release
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        TAG: ${{ steps.packages.outputs.tag }}
+      run: bash "$GITHUB_ACTION_PATH/release.sh"
+
+    - name: Publish to GitHub Packages
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        dotnet nuget add source "https://nuget.pkg.github.com/$GITHUB_REPOSITORY_OWNER/index.json" --name github --username "$GITHUB_ACTOR" --password "$GH_TOKEN" --store-password-in-clear-text
+        NUGET_SOURCE=github NUGET_API_KEY="$GH_TOKEN" bash "$GITHUB_ACTION_PATH/push.sh"
+
+    - name: Log in to nuget.org
+      id: login
+      uses: NuGet/login@v1
+      with:
+        user: dlebansais    # nuget.org profile name of the account that created the policy, not an organization or an email address.
+
+    - name: Publish to nuget.org
+      shell: bash
+      env:
+        NUGET_SOURCE: https://api.nuget.org/v3/index.json
+        NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+      run: bash "$GITHUB_ACTION_PATH/push.sh"

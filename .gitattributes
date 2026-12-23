@@ -1,0 +1,4 @@
+* text=auto
+
+# The scripts run on Linux.
+*.sh text eol=lf
