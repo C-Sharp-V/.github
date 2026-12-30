@@ -6,7 +6,7 @@ Traditional code quality tools focus on unit testing to verify the correctness o
 
 ## How does this work?
 
-Check out the [Verification](https://github.com/C-Sharp-V/Verification/blob/master/README.md) repository for a detailed explanation of how C#V works. For the curious who just want a quick summary, C#V boils down to the following:
+Check out the [Verification](https://github.com/C-Sharp-V/Verification#readme) repository for a detailed explanation of how C#V works. For the curious who just want a quick summary, C#V boils down to the following:
 
 + The developer writes the code normally but includes extensive documentation to describe what the code expects and what it does: requirements on arguments, guarantees on returned values, and the general state of an object. In the language of [design by contract](https://en.wikipedia.org/wiki/Design_by_contract), these are preconditions, postconditions and invariants. Critically, these are described in the documentation, which means the existing documentation of the .NET runtime, and 3rd-party libraries, can already participate in this process.
 + C#V provides an analyzer that shows how the documentation is interpreted in the IDE in real time, and detects specifications that are not syntactically correct, or impossible to fulfill.
@@ -40,7 +40,7 @@ As you can see, `<precondition>` replaces `<exception>` for argument validation.
 
 ## Demo
 
-A [solution](https://github.com/C-Sharp-V/Demo/blob/master/README.md) with four demo projects demonstrates verification:
+A [solution](https://github.com/C-Sharp-V/Demo#readme) with four demo projects demonstrates verification:
 + The [Calendar](https://github.com/C-Sharp-V/Demo/blob/master/Calendar/README.md) project demonstrates the general use of verification.
 + The [Sensor](https://github.com/C-Sharp-V/Demo/blob/master/Sensor/README.md) project demonstrates the support of `double`.
 + The [Bank Account](https://github.com/C-Sharp-V/Demo/blob/master/Bank/README.md) project demonstrates unlimited-precision arithmetic.
@@ -59,12 +59,12 @@ You will find [the custom C#V compiler](https://github.com/C-Sharp-V/roslyn#cv--
 
 Lots of them!
 
-+ The translation from C# to Dafny is not possible for all C# constructs. See the corresponding section in the [Translation Library](https://github.com/C-Sharp-V/CawdTranslation/blob/master/Doc/CAWD-TranslationLibrary-Specifications.md#unsupported-feature-codes). Fortunately, a [tool](https://github.com/C-Sharp-V/CawdScan/blob/master/README.md) is available to check your code quickly, and to decide whether switching to C#V would work for you or not.
++ The translation from C# to Dafny is not possible for all C# constructs. See the corresponding section in the [Translation Library](https://github.com/C-Sharp-V/CawdTranslation/blob/master/Doc/CAWD-TranslationLibrary-Specifications.md#unsupported-feature-codes). Fortunately, a [tool](https://github.com/C-Sharp-V/CawdScan#readme) is available to check your code quickly, and to decide whether switching to C#V would work for you or not.
 + Not all plain text parts of the documentation can be understood as preconditions (or postconditions or invariants, for that matter). This means that contracts inferred for the .NET runtime or 3rd-party libraries are weaker than one would hope, possibly too weak to make C#V worth the effort.
 + Verifying a program formally is a resource-intensive task. It can only work for small programs. A large program would have to be structured around many self-contained, loosely connected small parts to be formally verifiable in a reasonable time. Is your program structured like this?
 
 ## Setup, configuration and usage
 
-See the [Verification](https://github.com/C-Sharp-V/Verification/blob/master/README.md) repository.
+See the [Verification](https://github.com/C-Sharp-V/Verification#readme) repository.
 
 This project uses the [MIT License](https://github.com/C-Sharp-V/.github/blob/main/LICENSE.txt).
