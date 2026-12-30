@@ -40,10 +40,11 @@ As you can see, `<precondition>` replaces `<exception>` for argument validation.
 
 ## Demo
 
-A [solution](https://github.com/C-Sharp-V/Demo/blob/master/README.md) with three demo projects demonstrates verification:
+A [solution](https://github.com/C-Sharp-V/Demo/blob/master/README.md) with four demo projects demonstrates verification:
 + The [Calendar](https://github.com/C-Sharp-V/Demo/blob/master/Calendar/README.md) project demonstrates the general use of verification.
 + The [Sensor](https://github.com/C-Sharp-V/Demo/blob/master/Sensor/README.md) project demonstrates the support of `double`.
 + The [Bank Account](https://github.com/C-Sharp-V/Demo/blob/master/Bank/README.md) project demonstrates unlimited-precision arithmetic.
++ The [Statistics](https://github.com/C-Sharp-V/Demo/blob/master/Statistics/README.md) project demonstrates loops, verified with loop invariants from the [LoopInvariant](https://github.com/C-Sharp-V/LoopInvariant#readme) package.
 
 Each of them has an ordinary `Debug` and `Release` configuration, and the `Verification` configuration which is a copy of `Debug` with verification enabled.
 
